@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波形试验台 · Blank Demo</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header><strong>EmoraOS Dev Kit</strong><span id="version" aria-label="Demo 版本"></span></header>
+  <h1>波形试验台</h1>
+  <p>调节频率，观察最近四秒的模拟信号。</p>
+  <section aria-label="正弦波">
+    <div class="plot"><canvas id="wave" aria-label="模拟正弦波，横轴 4 秒，振幅 −1 至 1"></canvas></div>
+    <div class="controls">
+      <label for="frequency">频率 <output id="reading" for="frequency">1.0 Hz</output></label>
+      <input type="range" id="frequency" min="0.5" max="3" step="0.1" value="1">
+      <button id="pause" type="button" aria-pressed="false">暂停</button>
+    </div>
+  </section>
+  <footer><a href="https://developers.finnox.cn/docs/emoraos/install" target="_blank" rel="noopener noreferrer">开发者手册 ↗</a></footer>
+</main>
+<script src="/app.js" defer></script>
+</html>
