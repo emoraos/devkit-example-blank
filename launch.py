@@ -14,6 +14,18 @@ ROUTES = {
 
 
 class Page(BaseHTTPRequestHandler):
+    def do_POST(self):
+        host = f"127.0.0.1:{self.server.server_port}"
+        if self.headers.get("Host") != host or self.headers.get("Origin") != f"http://{host}":
+            self.send_error(403)
+            return
+        if self.path != "/quit":
+            self.send_error(404)
+            return
+        self.send_response(204)
+        self.end_headers()
+        self.server.shutdown()
+
     def do_GET(self):
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
             self.send_error(403)

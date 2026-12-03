@@ -24,7 +24,19 @@ button.addEventListener('click', () => {
   button.setAttribute('aria-pressed', String(paused));
   button.textContent = paused ? '继续' : '暂停';
 });
+find('quit').addEventListener('click', async () => {
+  try {
+    const reply = await fetch('/quit', {method: 'POST'});
+    if (!reply.ok) throw new Error('quit');
+    paused = true;
+    for (const id of ['pause','reset','frequency','quit']) find(id).disabled = true;
+    find('notice').textContent = '示例已退出，可以关闭此页。';
+  } catch {
+    find('notice').textContent = '未收到退出确认，请检查本地连接。';
+  }
+});
 function draw(now) {
+  if (find('quit').disabled) return;
   const frequency = Number(slider.value);
   if (!paused) phase = (phase + Math.min(now - last, 100) / 1000 * frequency) % 1;
   last = now;
