@@ -14,6 +14,11 @@ fetch('/app.json').then(r => r.json()).then(app => {
 slider.addEventListener('input', () => {
   find('reading').value = Number(slider.value).toFixed(1) + ' Hz';
 });
+find('reset').addEventListener('click', () => {
+  slider.value = '1';
+  slider.dispatchEvent(new Event('input'));
+  phase = 0;
+});
 button.addEventListener('click', () => {
   paused = !paused;
   button.setAttribute('aria-pressed', String(paused));
