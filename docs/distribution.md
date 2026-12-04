@@ -1,4 +1,6 @@
-# 在 Manager .142 中分发独立 Demo
+# 在 Manager 中分发独立 Demo
+
+Manager .142 支持本地离线 ZIP。在该版本中，首次从 GitHub 添加新的独立 Demo 可能提示 `DEMO_MANIFEST`，即使发行清单正确。遇到这个提示可在[本模板的稳定发行页](https://github.com/emoraos/devkit-example-blank/releases/latest)下载当前平台的 `*-offline.zip`，通过「本地文件」导入。.143 已修复首次添加时的 ID 校验，使用同一清单和平台包即可。
 
 ## 启动入口
 

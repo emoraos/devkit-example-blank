@@ -21,7 +21,7 @@ python launch.py
 
 ## 做成自己的应用
 
-1. 将模板复制到自己的 GitHub 仓库（也可 fork），克隆**自己的仓库**，检查 `git remote -v`。在 `app.json` 中为自己的应用选一个独立且稳定的 `id`，修改名称与版本。不要沿用模板的 `blank_demo` 或内置 Studio 的 ID。
+1. 在 GitHub 点击 **Use this template → Create a new repository**（也可 fork），克隆**自己的仓库**，检查 `git remote -v`。在 `app.json` 中为自己的应用选一个独立且稳定的 `id`，修改名称与版本。不要沿用模板的 `blank_demo` 或内置 Studio 的 ID。
 2. 修改页面和 Python 代码，提交需要发布的版本。打包器从当前 Git 提交读取文件，新加的 Python 模块或资源目录也应加入打包清单。
 3. 执行测试和打包。以下示例假设 `origin` 是自己的 GitHub 仓；也可传 `--repository OWNER/REPO`。
    ```sh
@@ -35,6 +35,6 @@ python launch.py
 - [开发者手册与 Manager 安装](https://developers.finnox.cn/docs/emoraos/install)
 - [LED Studio 操作指南](https://developers.finnox.cn/docs/emoraos/led-studio) · [LED Studio 源码](https://github.com/emoraos/devkit-example-led-studio)
 - [RMC Studio 操作指南](https://developers.finnox.cn/docs/emoraos/rmc-studio) · [RMC Studio 源码](https://github.com/emoraos/devkit-example-rmc-studio)
-- [Manager .142 下载](https://github.com/emoraos/dev-kit-manager-release/releases/tag/v0.7.27-studio.142) · [本模板发布页](https://github.com/emoraos/devkit-example-blank/releases)
+- [Manager 最新正式版](https://github.com/emoraos/dev-kit-manager-release/releases/latest) · [本模板发布页](https://github.com/emoraos/devkit-example-blank/releases)
 
 通用应用的权限范围是 `standalone`。Manager 启动时不会传入设备控制权或 MQTT 访问文件。内置 Studio 有各自的设备授权流程。代码按 [MIT](LICENSE) 许可提供。
